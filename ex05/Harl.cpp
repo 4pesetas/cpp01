@@ -20,13 +20,13 @@ void Harl::error()
 
 void Harl::complain(std::string level)
 {
-    std::string levels[4] = {"DEBUG", "INFO", "WARNING", "ERROR"};
-    void (Harl::*funcs[4])(void) = {&Harl::debug, &Harl::info, &Harl::warning, &Harl::error};
+    std::string state[4] = {"DEBUG", "INFO", "WARNING", "ERROR"};
+    void (Harl::*ptr_array[4])(void) = {&Harl::debug, &Harl::info, &Harl::warning, &Harl::error};
     for(int i = 0; i < 4; i++)
     {
-        if(level == levels[i])
+        if(level == state[i])
         {
-            (this->*funcs[i])();
+            (this->*ptr_array[i])();
             return;
         }
     }
