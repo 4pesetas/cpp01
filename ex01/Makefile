@@ -14,7 +14,7 @@ $(NAME): $(OBJS)
 		$(CXX) $(CXXFLAGS) -c $< -o $@
 
 clean:
-		rm -f $(OBJS) $(NAME)
+		rm -f $(OBJS)
 
 fclean: clean
 		rm -f $(NAME)
